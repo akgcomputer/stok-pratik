@@ -2,7 +2,7 @@
 export const prerender = true;
 
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('blog');
@@ -17,9 +17,30 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await entry.render();
+const faqs = entry.data.faqs || [];
+const faqSchema = faqs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((item: { question: string; answer: string }) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer
+    }
+  }))
+} : null;
 ---
 
-<BaseLayout title={`${entry.data.title} | Stok Pratik Blog`}>
+<BaseLayout 
+  title={`${entry.data.title} | Stok Pratik`}
+  description={entry.data.description}
+>
+  {faqSchema && (
+    <Fragment slot="head">
+      <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    </Fragment>
+  )}
   <article class="blog-post">
     <div class="breadcrumb">
       <a href="/blog">Blog</a> <span class="separator">/</span> 
@@ -40,6 +61,33 @@ const { Content } = await entry.render();
     <div class="post-content">
       <Content />
     </div>
+
+    {/* Dönüşüm Odaklı Ücretsiz StokPratik Dene CTA Kutusu */}
+    <aside class="sp-cta-box" aria-label="StokPratik Ücretsiz Deneme">
+      <div class="sp-cta-badge">🚀 KREDİ KARTI GEREKMEZ • 45 GÜN ÜCRETSİZ</div>
+      <h2 class="sp-cta-title">Ücretsiz StokPratik Dene</h2>
+      <p class="sp-cta-desc">
+        Ön muhasebe, e-Fatura, e-Arşiv, stok takibi, personel puantaj ve pazaryeri entegrasyonlarını tek bulut panelde 15 dakikada kullanmaya başlayın.
+      </p>
+      <div class="sp-cta-actions">
+        <a
+          href="https://erp-eticaret.stokpratik.com.tr/giris?promo=StokPratik45Gun"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sp-cta-btn-primary"
+          onclick="window.__spTrackConversion && window.__spTrackConversion('blog_cta_trial', 'trial')"
+        >
+          45 Gün Ücretsiz Dene →
+        </a>
+        <a
+          href="/whatsapp"
+          class="sp-cta-btn-whatsapp"
+          onclick="window.__spTrackConversion && window.__spTrackConversion('blog_cta_whatsapp', 'contact')"
+        >
+          💬 WhatsApp'tan Bilgi Al
+        </a>
+      </div>
+    </aside>
   </article>
 </BaseLayout>
 
@@ -113,6 +161,81 @@ const { Content } = await entry.render();
   }
   .post-content li {
     margin-bottom: 10px;
+  }
+  .sp-cta-box {
+    margin-top: 48px;
+    padding: 32px 28px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #7f1d1d 100%);
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.35);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  .sp-cta-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fcd34d;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+  .sp-cta-title {
+    margin: 0 0 10px !important;
+    font-size: 1.75rem !important;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .sp-cta-desc {
+    max-width: 600px;
+    margin: 0 auto 24px !important;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+  }
+  .sp-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .sp-cta-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    color: #0f172a !important;
+    font-weight: 800;
+    font-size: 0.98rem;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.4);
+  }
+  .sp-cta-btn-primary:hover {
+    transform: translateY(-2px);
+  }
+  .sp-cta-btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 12px;
+    background: #16a34a;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .sp-cta-btn-whatsapp:hover {
+    background: #15803d;
+    transform: translateY(-2px);
   }
 </style>
 

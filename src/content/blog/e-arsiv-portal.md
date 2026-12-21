@@ -1,18 +1,24 @@
 ---
-title: e Arşiv Portal
+title: "GİB e-Arşiv Portal Giriş & Fatura Kesme Rehberi (2026–2027 Güncel)"
 description: >
-  e-Arşiv Portalı, Gelir İdaresi Başkanlığı (GİB) tarafından işletmelere
-  sunulan, faturaların dijital ortamda oluşturulmasını, gönderilmesini ve
-  saklanmasını sağlayan resmi platformdur. Kağıt fatura dönemi resmen sona
-  ererken, bu portal işletmelerin e-Arşiv fatura işlemlerini tek bir noktadan
-  yönetmesine olanak tanır. Stok Pratik ile e-Arşiv süreçlerinizi
-  otomatikleştirin, zamandan ve maliyetten tasarruf edin.
+  GİB e-Arşiv Portal giriş adresi, e-Devlet ve Dijital Vergi Dairesi şifresiyle
+  giriş, adım adım e-Arşiv fatura kesme rehberi ve Stok Pratik ile tek tıkla
+  otomatik e-Arşiv fatura otomasyonu.
 category: muhasebe-sistemleri
 author: Mehmet
 tags: >-
   `e-Arşiv Portalı`, `e-Arşiv fatura`, `GİB e-Arşiv`, `e-Arşiv nasıl kesilir`,
   `e-Arşiv başvuru`, `dijital fatura`, `Stok Pratik`, `e-fatura zorunluluğu
   2026`
+faqs:
+  - question: "GİB e-Arşiv Portalına nasıl giriş yapılır?"
+    answer: "e-Arşiv Portalına resmi adres olan earsivportal.efatura.gov.tr üzerinden Dijital Vergi Dairesi kullanıcı kodu ve şifrenizle veya e-Devlet Kapısı aracılığıyla giriş yapabilirsiniz."
+  - question: "Kimlere e-Arşiv fatura kesilir?"
+    answer: "e-Fatura sistemine kayıtlı olmayan tüm alıcılara (bireysel tüketiciler, son kullanıcılar ve e-Fatura mükellefi olmayan işletmeler) e-Arşiv fatura düzenlenir."
+  - question: "e-Arşiv Portalı kullanmak için başvuru gerekir mi?"
+    answer: "Evet. Portalı kullanmaya başlamadan önce ebelgebasvuru.gib.gov.tr adresinden e-Belge başvurusu yapılması ve aktivasyonun tamamlanması gerekir."
+  - question: "e-Arşiv faturalarını GİB Portalına girmeden otomatik kesmek mümkün mü?"
+    answer: "Evet. Stok Pratik bulut ön muhasebe yazılımı ile satış anında alıcının mükellefiyet durumu otomatik kontrol edilir; tek tıkla e-Arşiv veya e-Fatura kesilirken stoklarınız ve cari hesaplarınız eş zamanlı güncellenir."
 ---
 **📄 e-Arşiv Portalı: Faturalarınızı Dijitalleştirmenin En Kolay Yolu 💻**
 
@@ -130,6 +136,22 @@ Stok Pratik ile e-Arşiv süreçlerinizi otomatikleştirin, zamandan ve maliyett
 Stok Pratik farkını daha yakından görmek için **neden stok pratik** sayfamızı ziyaret edin – [https://stokpratik.com.tr/neden-stok-pratik](https://stokpratik.com.tr/neden-stok-pratik)
 
 Sektörünüzden işletmelerin Stok Pratik ile başarı hikayelerini görmek için **referanslarımız** sayfasını inceleyin – [https://stokpratik.com.tr/referanslarimiz](https://stokpratik.com.tr/referanslarimiz)
+
+---
+
+## **❓ GİB e-Arşiv Portal Hakkında Sık Sorulan Sorular**
+
+**GİB e-Arşiv Portalına nasıl giriş yapılır?**\
+e-Arşiv Portalına resmi adres olan `earsivportal.efatura.gov.tr` üzerinden Dijital Vergi Dairesi kullanıcı kodu ve şifrenizle veya e-Devlet Kapısı aracılığıyla giriş yapabilirsiniz.
+
+**Kimlere e-Arşiv fatura kesilir?**\
+e-Fatura sistemine kayıtlı olmayan tüm alıcılara (bireysel tüketiciler, son kullanıcılar ve e-Fatura mükellefi olmayan işletmeler) e-Arşiv fatura düzenlenir.
+
+**e-Arşiv Portalı kullanmak için başvuru gerekir mi?**\
+Evet. Portalı kullanmaya başlamadan önce `ebelgebasvuru.gib.gov.tr` adresinden e-Belge başvurusu yapılması ve aktivasyonun tamamlanması gerekir.
+
+**e-Arşiv faturalarını GİB Portalına girmeden otomatik kesmek mümkün mü?**\
+Evet. Stok Pratik bulut ön muhasebe yazılımı ile satış anında alıcının mükellefiyet durumu otomatik kontrol edilir; tek tıkla e-Arşiv veya e-Fatura kesilirken stoklarınız ve cari hesaplarınız eş zamanlı güncellenir.
 
 ---
 

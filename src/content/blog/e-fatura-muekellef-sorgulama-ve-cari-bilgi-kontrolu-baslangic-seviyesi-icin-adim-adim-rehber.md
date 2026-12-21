@@ -1,20 +1,24 @@
 ---
-title: >-
-  E-Fatura Mükellef Sorgulama ve Cari Bilgi Kontrolü: Başlangıç Seviyesi İçin
-  Adım Adım Rehber 🔍
+title: "E-Fatura Mükellef Sorgulama Nasıl Yapılır? VKN Kontrol Rehberi (Güncel)"
 description: >
-  E-Fatura mükellef sorgulama ve cari bilgi kontrolü, işletmelerin fatura
-  süreçlerini hatasız yürütmesi için kritik öneme sahiptir. Bu rehberde,
-  e-Fatura mükellefi ne demek, cari bilgiler neden kontrol edilmeli ve sorgulama
-  işlemleri nasıl yapılır gibi temel sorulara başlangıç seviyesinde yanıt
-  bulacaksınız. Stok Pratik ile cari bilgilerinizi güncel tutun, faturalama
-  süreçlerinizi otomatikleştirin.
+  GİB e-Fatura mükellef sorgulama nasıl yapılır? VKN/TCKN ile anında mükellefiyet
+  ve cari bilgi kontrolü adımları, sık yapılan hatalar ve Stok Pratik ile
+  otomatik fatura türü belirleme rehberi.
 category: muhasebe-sistemleri
 author: Stok Pratik Ekibi
 tags: >-
   `e-Fatura mükellef sorgulama`, `cari bilgi kontrolü`, `e-Fatura sorgulama
   nasıl yapılır`, `VKN doğrulama`, `e-Fatura mükellefi nedir`, `Stok Pratik`,
   `cari yönetimi`, `fatura süreçleri`
+faqs:
+  - question: "E-Fatura mükellef sorgulama ne zaman yapılmalı?"
+    answer: "Yeni cari açılışında, ilk işlem öncesinde ve belirli aralıklarla (örneğin 3 ayda bir) kontrol yapılması önerilir."
+  - question: "Cari bilgi kontrolü olmadan fatura kesilebilir mi?"
+    answer: "Teknik olarak kesilebilir, ancak hata riski yüksektir. Kontrol yapmadan kesilen faturaların yanlış belge türü (e-Fatura yerine e-Arşiv) nedeniyle iptal edilme olasılığı artar."
+  - question: "Eski müşteri kayıtları da yeniden kontrol edilmeli mi?"
+    answer: "Evet. Uzun süredir çalışılan firmaların bilgileri zamanla değişebilir veya sonradan e-Fatura mükellefi olabilirler. Periyodik kontroller, eski kayıtlardan kaynaklanan hataları önler."
+  - question: "Sorgulama sonucu ile cari kart uyuşmazsa ne yapmalıyım?"
+    answer: "Cari kartı güncelleyin. VKN veya unvan değişmişse yeni bilgileri sisteme işleyin. Fatura kesiminden önce bu düzeltmeyi yapmak, sonradan yaşanacak iptal ve mutabakat sorunlarını engeller."
 ---
 ### **📌 E-Fatura Mükellef Sorgulama ve Cari Bilgi Kontrolü Nedir?**
 

@@ -1,19 +1,24 @@
 ---
-title: Asgari Ücret 2027
+title: "2027 Asgari Ücret Tahmini & Net/Brüt Hesaplama Tablosu (Güncel)"
 description: >
-  2027 asgari ücreti için henüz resmi bir açıklama bulunmuyor. Ancak Merkez
-  Bankası'nın enflasyon tahminleri, uluslararası kuruluşların öngörüleri ve
-  olası seçim senaryoları ışığında çeşitli hesaplamalar yapmak mümkün. 2026'da
-  net 28.075,50 TL olarak belirlenen asgari ücretin, 2027'de farklı senaryolara
-  göre net 32.000 TL ile 42.000 TL arasında değişmesi bekleniyor. Bu yazıda 2027
-  asgari ücretine yönelik tüm tahminleri, olası senaryoları ve işveren
-  maliyetlerini detaylıca ele alıyoruz.
+  2027 asgari ücret tahmini, net/brüt hesaplama tablosu ve işverene toplam
+  maliyet senaryoları. Enflasyon beklentileri ve seçim ihtimaline göre 2027
+  net 32.000 TL – 42.000 TL arası olası asgari ücret hesaplamalarını inceleyin.
 category: muhasebe-sistemleri
 author: Stok Pratik Ekibi
 tags: >-
   `asgari ücret 2027`, `asgari ücret tahmini 2027`, `asgari ücret 2027
   senaryoları`, `asgari ücret işveren maliyeti 2027`, `asgari ücret 2027 seçim`,
   `enflasyon 2027 Türkiye`, `Stok Pratik`, `personel yönetimi`
+faqs:
+  - question: "2027 asgari ücret ne kadar olacak?"
+    answer: "2027 asgari ücreti henüz resmi olarak açıklanmamıştır. Enflasyon beklentileri ve ekonomik senaryolara göre seçimsiz bir yılda net 32.000 TL – 35.100 TL, seçim yılı senaryosunda ise net 38.000 TL – 42.000 TL aralığında olması öngörülmektedir."
+  - question: "2027 asgari ücretin işverene toplam maliyeti ne kadar olacak?"
+    answer: "İşveren maliyeti, brüt asgari ücretin yaklaşık %18,5 – %19 fazlası (SGK işveren payı ve işsizlik sigortası dahil) olarak hesaplanır. Orta enflasyon senaryosunda (net ~34.400 TL) toplam işveren maliyetinin yaklaşık 47.100 TL – 49.680 TL bandında olması beklenmektedir."
+  - question: "2027 asgari ücreti ne zaman açıklanacak?"
+    answer: "2027 yılında geçerli olacak resmi asgari ücret tutarı, Aralık 2026'da toplanacak Asgari Ücret Tespit Komisyonu tarafından belirlenip Resmi Gazete'de yayımlanacaktır."
+  - question: "Asgari ücret artışlarında bordro ve personel maliyeti nasıl kolay yönetilir?"
+    answer: "Stok Pratik bulut ERP ile brüt/net maaş hesaplamalarını, SGK işveren paylarını, vardiya ve puantaj kayıtlarını tek ekrandan otomatik güncelleyebilir, yeni dönem personel maliyetlerinizi önceden simüle edebilirsiniz."
 ---
 **💰 Asgari Ücret 2027: Tahmini Hesaplamalar ve Olası Senaryolar 📊**
 
@@ -206,6 +211,22 @@ bekleniyor.
 Kesin rakam Aralık 2026'da Asgari Ücret Tespit Komisyonu tarafından açıklanacak.
 
 Stok Pratik ile personel maliyetlerinizi şimdiden planlayın, bordro süreçlerinizi otomatikleştirin ve asgari ücret güncellemelerine hazırlıklı olun.
+
+---
+
+## **❓ 2027 Asgari Ücret Hakkında Sık Sorulan Sorular**
+
+**2027 asgari ücret ne kadar olacak?**\
+2027 asgari ücreti henüz resmi olarak açıklanmamıştır. Enflasyon beklentileri ve ekonomik senaryolara göre seçimsiz bir yılda net **32.000 TL – 35.100 TL**, seçim yılı senaryosunda ise net **38.000 TL – 42.000 TL** aralığında olması öngörülmektedir.
+
+**2027 asgari ücretin işverene toplam maliyeti ne kadar olacak?**\
+İşveren maliyeti, brüt asgari ücretin yaklaşık %18,5 – %19 fazlası (SGK işveren payı ve işsizlik sigortası dahil) olarak hesaplanır. Orta enflasyon senaryosunda (net ~34.400 TL) toplam işveren maliyetinin yaklaşık **47.100 TL – 49.680 TL** bandında olması beklenmektedir.
+
+**2027 asgari ücreti ne zaman açıklanacak?**\
+2027 yılında geçerli olacak resmi asgari ücret tutarı, **Aralık 2026**'da toplanacak Asgari Ücret Tespit Komisyonu tarafından belirlenip Resmi Gazete'de yayımlanacaktır.
+
+**Asgari ücret artışlarında bordro ve personel maliyeti nasıl kolay yönetilir?**\
+Stok Pratik bulut ERP ile brüt/net maaş hesaplamalarını, SGK işveren paylarını, vardiya ve puantaj kayıtlarını tek ekrandan otomatik güncelleyebilir, yeni dönem personel maliyetlerinizi önceden simüle edebilirsiniz.
 
 ---
 

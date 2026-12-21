@@ -14,6 +14,7 @@ export default defineConfig({
   
   // SEO OPTIMIZATIONS
   site: 'https://stokpratik.com.tr',
+  trailingSlash: 'never',
   compressHTML: true,
   
   // MARKDOWN CONFIGURATION

@@ -332,9 +332,67 @@ const reasons = [
 ---
 
 <BaseLayout 
-  title="Stok Pratik — Tüm Operasyonlarınız Tek Platformda | Bulut ERP, E-Ticaret, POS & Üretim"
-  description="Türkiye'nin en kapsamlı bulut ERP, e-ticaret pazaryeri entegrasyonu, hızlı barkod POS, üretim reçetesi ve B2B toptan satış yönetim sistemi. 1 ay ücretsiz deneyin."
+  title="Stok Pratik | Bulut ERP, Ön Muhasebe, e-Fatura ve E-Ticaret"
+  description="Türkiye'nin en kapsamlı bulut ERP, ön muhasebe, e-Fatura, pazaryeri entegrasyonu, hızlı barkod POS ve üretim yönetim sistemi. 45 gün ücretsiz deneyin."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://stokpratik.com.tr/#organization",
+          "name": "Stok Pratik",
+          "alternateName": "StokPratik",
+          "url": "https://stokpratik.com.tr",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://stokpratik.com.tr/images/site-foto/fav-stok-pratik-2.png"
+          },
+          "telephone": "+90-541-246-54-29",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+90-541-246-54-29",
+            "contactType": "customer service",
+            "areaServed": "TR",
+            "availableLanguage": ["Turkish"]
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "TR"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://stokpratik.com.tr/#software",
+          "name": "Stok Pratik Bulut ERP & Ön Muhasebe",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, iOS, Android",
+          "url": "https://stokpratik.com.tr",
+          "inLanguage": "tr-TR",
+          "description": "KOBİ'ler için bulut tabanlı ön muhasebe, stok takibi, GİB uyumlu e-Fatura / e-Arşiv, 50+ pazaryeri entegrasyonu, barkodlu POS, üretim (BOM) ve B2B bayi portalı.",
+          "publisher": {
+            "@id": "https://stokpratik.com.tr/#organization"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "TRY",
+            "description": "Kredi kartı gerektirmeden 45 gün ücretsiz deneme (StokPratik45Gun)"
+          },
+          "featureList": [
+            "Bulut Ön Muhasebe ve Cari Hesap Yönetimi",
+            "GİB Uyumlu e-Fatura, e-Arşiv ve e-İrsaliye",
+            "50+ Pazaryeri ve E-Ticaret Stok Senkronizasyonu",
+            "Barkodlu Hızlı Satış (Kasa / POS)",
+            "Üretim ERP ve Ürün Ağacı (BOM) Maliyet Motoru",
+            "B2B Bayi Sipariş ve Tahsilat Portalı (CariNET)",
+            "Sağlık Bakanlığı TİTCK ÜTS Doğrudan Entegrasyonu"
+          ]
+        }
+      ]
+    })} />
+  </Fragment>
 
   <!-- HERO SECTION: LOGO YAZILIM TARZI SLIDER & SAĞ KIRMIZI KUTU -->
   <section class="bg-white pt-6 pb-10 sm:pt-8 sm:pb-12">

@@ -6,12 +6,17 @@ import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import '../styles/global.css';
 
 const { 
-  title = "Stok Pratik - KOBİ'ler İçin En İyi Ön Muhasebe ve ERP Yazılımı",
+  title = "Stok Pratik | Bulut ERP, Ön Muhasebe, e-Fatura ve E-Ticaret",
   description = "Stok Pratik ERP ile stok yönetiminizi kolaylaştırın, e-fatura kesin, gelir gider takibi yapın. KOBİ'ler, Oto Servis ve Kuyumcular için bulut tabanlı ticari yazılım.",
-  image = "/images/site-foto/fav-stok-pratik-2.png"
+  image = "/images/site-foto/fav-stok-pratik-2.png",
+  canonical
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, 'https://stokpratik.com.tr');
+const rawPath = canonical
+  ? new URL(canonical, 'https://stokpratik.com.tr').pathname
+  : Astro.url.pathname;
+const normalizedPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : '/';
+const canonicalURL = new URL(normalizedPath, 'https://stokpratik.com.tr');
 ---
 
 <!doctype html>
@@ -83,9 +88,16 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://stokpratik.com.tr');
       };
     </script>
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2019909158684223&ev=PageView&noscript=1" alt="" /></noscript>
+    <!-- Google Tag Manager -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-57B6DQ4C');</script>
+    <!-- End Google Tag Manager -->
+    <slot name="head" />
   </head>
   
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57B6DQ4C" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <!-- Header -->
     <Header />
     

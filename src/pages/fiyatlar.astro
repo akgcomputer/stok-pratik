@@ -3,6 +3,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ModernPricingCalculator from '../components/ModernPricingCalculator.jsx';
 import pricingData from '../data/pricing.json';
+import { priceGuides } from '../data/priceGuides';
+import { getSeoTargetYear, formatTRY } from '../utils/seo';
+
+const targetYear = getSeoTargetYear();
 
 const pageTitle = "Fiyatlar & Paketler | Stok Pratik Bulut ERP";
 const pageDescription = "1 Ay ücretsiz tam sürüm deneyin! Kredi kartı gerekmez. Başlangıç, KOBİ Pro ve Kurumsal ERP hazır paketleri veya ihtiyacınıza özel modül seçimiyle net fiyatınızı anında hesaplayın.";
@@ -19,7 +23,7 @@ const schemaData = {
   },
   "offers": {
     "@type": "AggregateOffer",
-    "priceCurrency": "TL",
+    "priceCurrency": "TRY",
     "lowPrice": 490,
     "highPrice": 1990,
     "offerCount": "3",
@@ -141,6 +145,43 @@ const faqs = [
           ))}
         </div>
 
+      </div>
+    </section>
+
+    <!-- MODÜL & SEKTÖR BAZLI PROGRAMATİK FİYAT REHBERLERİ -->
+    <section class="py-12 sm:py-16 bg-slate-900 text-white border-t border-slate-800">
+      <div class="container mx-auto px-4 max-w-6xl">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 bg-amber-400/15 text-amber-300 border border-amber-400/30 font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+            📑 {targetYear} Fiyat Rehberleri
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Çözüm & Sektör Bazlı Detaylı Fiyat Rehberleri
+          </h2>
+          <p class="text-slate-400 text-sm mt-2 max-w-2xl mx-auto">
+            İhtiyacınız olan modül için 12 aylık maliyet karşılaştırması, alt kırılım tablosu ve sık sorulan soruları inceleyin.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {priceGuides.map((g) => (
+            <a
+              href={`/fiyatlari/${g.slug}`}
+              class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-amber-400/60 transition-all group flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">{g.icon}</span>
+                  <span class="text-xs font-black text-emerald-400">{formatTRY(g.lowPrice)}'den</span>
+                </div>
+                <h3 class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors mb-1">
+                  {g.name} Fiyatları {targetYear}
+                </h3>
+              </div>
+              <div class="text-xs font-bold text-amber-400 mt-3">Rehberi İncele →</div>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
 

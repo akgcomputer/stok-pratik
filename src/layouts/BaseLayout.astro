@@ -3,6 +3,8 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import JsonLdSchema from '../components/JsonLdSchema.astro';
+import RelatedSolutionsStrip from '../components/RelatedSolutionsStrip.astro';
 import '../styles/global.css';
 
 const { 
@@ -17,6 +19,24 @@ const rawPath = canonical
   : Astro.url.pathname;
 const normalizedPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : '/';
 const canonicalURL = new URL(normalizedPath, 'https://stokpratik.com.tr');
+
+// Ürün (/urunler/*) ve Sektör (/sektor/*) sayfaları için otomatik BreadcrumbList + SoftwareApplication JSON-LD
+const isProductPage = normalizedPath.startsWith('/urunler/') && normalizedPath.length > '/urunler/'.length;
+const isSectorPage = normalizedPath.startsWith('/sektor/') && normalizedPath.length > '/sektor/'.length;
+const shortTitle = String(title).split('|')[0].split('—')[0].trim();
+const autoBreadcrumbs = isProductPage
+  ? [
+      { name: 'Ana Sayfa', url: '/' },
+      { name: 'Pratik Ekosistemi', url: '/pratik-ekosistemi' },
+      { name: shortTitle, url: normalizedPath },
+    ]
+  : isSectorPage
+  ? [
+      { name: 'Ana Sayfa', url: '/' },
+      { name: 'Sektörünü Seç', url: '/sektorunu-sec' },
+      { name: shortTitle, url: normalizedPath },
+    ]
+  : [];
 ---
 
 <!doctype html>
@@ -91,6 +111,17 @@ const canonicalURL = new URL(normalizedPath, 'https://stokpratik.com.tr');
     <!-- Google Tag Manager -->
     <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-57B6DQ4C');</script>
     <!-- End Google Tag Manager -->
+    {(isProductPage || isSectorPage) && (
+      <JsonLdSchema
+        breadcrumbs={autoBreadcrumbs}
+        software={{
+          name: shortTitle,
+          description: String(description),
+          url: normalizedPath,
+          offers: { lowPrice: 490, highPrice: 1990, offerCount: 3, priceCurrency: 'TRY' },
+        }}
+      />
+    )}
     <slot name="head" />
   </head>
   
@@ -104,6 +135,9 @@ const canonicalURL = new URL(normalizedPath, 'https://stokpratik.com.tr');
     <!-- Ana içerik -->
     <main>
       <slot />
+      {(isProductPage || isSectorPage) && (
+        <RelatedSolutionsStrip pathname={normalizedPath} />
+      )}
     </main>
     
     <!-- Footer -->

@@ -1,0 +1,144 @@
+---
+// src/components/JsonLdSchema.astro - Çoklu JSON-LD (@graph) bileşeni
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface OfferSummary {
+  lowPrice: number;
+  highPrice: number;
+  offerCount?: number;
+  priceCurrency?: string;
+}
+
+interface Props {
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
+  software?: {
+    name: string;
+    description: string;
+    url: string;
+    applicationCategory?: string;
+    offers?: OfferSummary;
+    featureList?: string[];
+  };
+  service?: {
+    name: string;
+    description: string;
+    url: string;
+    serviceType?: string;
+    offers?: OfferSummary;
+  };
+}
+
+const { breadcrumbs = [], faqs = [], software, service } = Astro.props;
+const baseUrl = 'https://stokpratik.com.tr';
+
+const normalizeUrl = (u: string) => {
+  if (u.startsWith('http://') || u.startsWith('https://')) {
+    return u.length > 1 ? u.replace(/\/+$/, '') : u;
+  }
+  const clean = u.length > 1 ? u.replace(/\/+$/, '') : '/';
+  return clean === '/' ? baseUrl : `${baseUrl}${clean}`;
+};
+
+const graph: Record<string, unknown>[] = [];
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: normalizeUrl(item.url),
+    })),
+  });
+}
+
+if (software) {
+  const softwareNode: Record<string, unknown> = {
+    '@type': 'SoftwareApplication',
+    name: software.name,
+    description: software.description,
+    url: normalizeUrl(software.url),
+    applicationCategory: software.applicationCategory || 'BusinessApplication',
+    operatingSystem: 'Web, iOS, Android',
+    inLanguage: 'tr-TR',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Stok Pratik',
+      url: baseUrl,
+    },
+  };
+  if (software.offers) {
+    softwareNode.offers = {
+      '@type': 'AggregateOffer',
+      priceCurrency: software.offers.priceCurrency || 'TRY',
+      lowPrice: software.offers.lowPrice,
+      highPrice: software.offers.highPrice,
+      offerCount: software.offers.offerCount || 3,
+    };
+  }
+  if (software.featureList?.length) {
+    softwareNode.featureList = software.featureList;
+  }
+  graph.push(softwareNode);
+}
+
+if (service) {
+  const serviceNode: Record<string, unknown> = {
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    url: normalizeUrl(service.url),
+    serviceType: service.serviceType || 'Bulut ERP & Ticari Yazılım',
+    areaServed: {
+      '@type': 'Country',
+      name: 'Türkiye',
+    },
+    provider: {
+      '@type': 'Organization',
+      name: 'Stok Pratik',
+      url: baseUrl,
+      telephone: '+90-541-246-54-29',
+    },
+  };
+  if (service.offers) {
+    serviceNode.offers = {
+      '@type': 'AggregateOffer',
+      priceCurrency: service.offers.priceCurrency || 'TRY',
+      lowPrice: service.offers.lowPrice,
+      highPrice: service.offers.highPrice,
+      offerCount: service.offers.offerCount || 3,
+    };
+  }
+  graph.push(serviceNode);
+}
+
+if (faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  });
+}
+
+const jsonLd = graph.length > 0 ? { '@context': 'https://schema.org', '@graph': graph } : null;
+---
+
+{jsonLd && (
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+)}

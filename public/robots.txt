@@ -1,6 +1,13 @@
 User-agent: *
 Allow: /
+
+# Crawl Budget Kalkanı: Yönetim panelleri, API ve dönüşüm/form uçları
 Disallow: /admin/
 Disallow: /api/
+Disallow: /keystatic
+Disallow: /keystatic/
+Disallow: /whatsapp
+Disallow: /arkadasini-getir-formu
+Disallow: /masraf-gir
 
 Sitemap: https://stokpratik.com.tr/sitemap-index.xml
